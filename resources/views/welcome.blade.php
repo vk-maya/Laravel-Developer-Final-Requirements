@@ -26,13 +26,19 @@
 
     <ul>
         <li>
-        @if (Auth::guard('admin')->check())
-            <a href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
-        @else
-            <a href="{{ route('admin.login') }}">Admin Login</a>
-        @endif
+            @if (Auth::guard('admin')->check())
+                <a href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
+            @else
+                <a href="{{ route('admin.login') }}">Admin Login</a>
+            @endif
         </li>
-        <li><a href="{{ route('customer.login') }}">Customer Login</a></li>
+        <li>
+            @if (Auth::guard('customer')->check())
+                <a href="{{ route('customer.dashboard') }}">Customer Dashboard</a>
+            @else
+                <a href="{{ route('customer.login') }}">Customer Login</a>
+        </li>
+        @endif
 
     </ul>
 

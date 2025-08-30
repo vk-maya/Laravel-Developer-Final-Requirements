@@ -13,6 +13,9 @@ class CustomerAuthController extends Controller
     //form Function
     public function showLoginForm()
     {
+        if (Auth::guard('customer')->check()) {
+            return redirect()->route('customer.dashboard');
+        }
         return view('auth.customer.login');
     }
 
